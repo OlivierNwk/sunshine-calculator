@@ -295,7 +295,7 @@ details.wb[open]>summary .chev{transform:rotate(90deg)}
 .footmeta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.6}.footmeta a{font-weight:600}
 .hpwarn{padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#E8A33D 16%,var(--surface));border:1px solid color-mix(in srgb,#E8A33D 50%,var(--line));font-size:13px;line-height:1.45;margin-bottom:4px}
 .hpct{display:flex;gap:10px;flex-wrap:wrap}.hpi{display:flex;align-items:center;gap:6px;font-size:13px}.hpi .inp{width:80px;min-height:36px}
-.langsw select{border:0;background:transparent;padding:6px 6px;font-size:13px;font-weight:600;color:inherit;min-height:32px;cursor:pointer}.langsw{display:flex;border:1px solid var(--line,#ddd);border-radius:8px;overflow:hidden}.langsw button{border:0;background:transparent;padding:6px 9px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;min-height:32px}.langsw button[aria-pressed=true]{background:var(--accent,#0B7A80);color:#fff}
+.langsw .langglobe{padding-left:8px;font-size:14px}.langsw select{border:0;background:transparent;padding:6px 6px;font-size:13px;font-weight:600;color:inherit;min-height:32px;cursor:pointer}.langsw{display:flex;border:1px solid var(--line,#ddd);border-radius:8px;overflow:hidden}.langsw button{border:0;background:transparent;padding:6px 9px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;min-height:32px}.langsw button[aria-pressed=true]{background:var(--accent,#0B7A80);color:#fff}
 .authbox{display:flex;gap:8px;align-items:center;font-size:13px}.authbox .who{color:var(--muted)}.authbox button{min-height:34px}
 .subwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}@media(max-width:900px){.subwrap{grid-template-columns:minmax(0,1fr)}}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
@@ -670,7 +670,7 @@ function i18nText(s){ const core=s.trim(); if(!core) return s; let r=I18N_DICT[c
 
 /* ---- extra languages (fr, es, pt, it, pl): dictionaries keyed by the English text, loaded on demand ---- */
 const XON=/\/beta\//.test(location.pathname);
-const LANGS=[['en','🇬🇧 EN'],['de','🇩🇪 DE'],['fr','🇫🇷 FR'],['es','🇪🇸 ES'],['pt','🇧🇷 PT'],['it','🇮🇹 IT'],['pl','🇵🇱 PL']].filter(l=>XON||l[0]==='en'||l[0]==='de');
+const LANGS=[['en','English'],['de','Deutsch'],['fr','Français'],['es','Español'],['pt','Português (BR)'],['it','Italiano'],['pl','Polski']].filter(l=>XON||l[0]==='en'||l[0]==='de');
 const LLOC={en:'en-GB',de:'de-CH',fr:'fr-FR',es:'es-ES',pt:'pt-BR',it:'it-IT',pl:'pl-PL'};
 const XL={};
 function XD(){ return XL[LANG]||{t:{},n:{},x:{},s:{},lc:{}}; }
@@ -728,7 +728,7 @@ function i18nNode(n){ if(n.nodeType===3){ const p=n.parentNode; if(!p||/^(SCRIPT
 let i18nBusy=false;
 function i18nAll(){ i18nBusy=true; i18nNode(document.body); document.documentElement.lang=LANG; i18nBusy=false;
   document.querySelectorAll('.langsw [data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===LANG))); const s=document.getElementById('langsel'); if(s) s.value=LANG; }
-(function(){ if(LANGS.length<=2) return; const w=document.getElementById('langsw'); if(!w) return; w.innerHTML='<select id="langsel" aria-label="Language">'+LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('')+'</select>'; })();
+(function(){ if(LANGS.length<=2) return; const w=document.getElementById('langsw'); if(!w) return; w.innerHTML='<span class="langglobe" aria-hidden="true">🌐</span><select id="langsel" aria-label="Language">'+LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('')+'</select>'; })();
 new MutationObserver(ms=>{ if(i18nBusy) return; i18nBusy=true; for(const m of ms){ if(m.type==='characterData') i18nNode(m.target); else if(m.type==='attributes') i18nNode(m.target); else m.addedNodes.forEach(i18nNode); } i18nBusy=false; })
  .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTR});
 async function setLang(l){ await loadLang(l); LANG=l; try{ localStorage.setItem('sic-lang',LANG); }catch(e){} i18nAll(); try{ renderAll(); }catch(_){} try{ if(curView==='news') renderNews(); }catch(_){} try{ if(curView==='gilde') renderGilde(); }catch(_){} }
